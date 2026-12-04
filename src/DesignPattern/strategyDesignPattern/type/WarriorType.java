@@ -1,4 +1,4 @@
-package Pattern.type;
+package DesignPattern.strategyDesignPattern.type;
 
 public class WarriorType implements  CharacterTypeStrategy{
     @Override

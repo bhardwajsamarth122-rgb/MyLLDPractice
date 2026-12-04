@@ -1,4 +1,4 @@
-package Pattern.attack;
+package DesignPattern.strategyDesignPattern.attack;
 
 public class SwordAttack implements AttackStrategy{
     @Override

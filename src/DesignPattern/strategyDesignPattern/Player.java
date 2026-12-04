@@ -1,8 +1,8 @@
-package Pattern;
+package DesignPattern.strategyDesignPattern;
 
-import Pattern.attack.AttackStrategy;
-import Pattern.fly.FlyStrategy;
-import Pattern.type.CharacterTypeStrategy;
+import DesignPattern.strategyDesignPattern.attack.AttackStrategy;
+import DesignPattern.strategyDesignPattern.fly.FlyStrategy;
+import DesignPattern.strategyDesignPattern.type.CharacterTypeStrategy;
 
 public class Player {
     private final String name;

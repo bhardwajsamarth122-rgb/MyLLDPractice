@@ -1,0 +1,1 @@
+Here we create a Factory class which encapsulate *object creation logic*

@@ -1,4 +1,4 @@
-package Pattern.fly;
+package DesignPattern.strategyDesignPattern.fly;
 
 public class FlyWithJet implements FlyStrategy{
     @Override
