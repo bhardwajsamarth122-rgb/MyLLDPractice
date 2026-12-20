@@ -1,4 +1,5 @@
 package DesignPattern.strategyDesignPattern.attack;
+// Strategy Design Pattern
 
 public class BowAttack implements AttackStrategy{
     @Override

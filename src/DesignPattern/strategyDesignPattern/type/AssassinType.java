@@ -1,4 +1,5 @@
 package DesignPattern.strategyDesignPattern.type;
+// Strategy Design Pattern
 
 public class AssassinType implements CharacterTypeStrategy{
     @Override

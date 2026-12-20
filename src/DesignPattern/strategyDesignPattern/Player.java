@@ -1,5 +1,5 @@
 package DesignPattern.strategyDesignPattern;
-
+// Strategy Design Pattern
 import DesignPattern.strategyDesignPattern.attack.AttackStrategy;
 import DesignPattern.strategyDesignPattern.fly.FlyStrategy;
 import DesignPattern.strategyDesignPattern.type.CharacterTypeStrategy;
