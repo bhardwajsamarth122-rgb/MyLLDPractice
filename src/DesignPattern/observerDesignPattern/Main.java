@@ -21,7 +21,7 @@ public class Main {
         System.out.println("\n--- Already in stock (no notifications) ---");
         iphone.setInStock(true);
 
-        System.out.println("\n--- Aman unsubscribes ---");
+        System.out.println("\n--- Samarth unsubscribes ---");
         iphone.unsubscribe(Samarth);
         iphone.setInStock(false);
 
