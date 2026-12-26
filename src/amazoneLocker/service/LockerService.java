@@ -69,6 +69,77 @@ public class LockerService {
 
     }
 
-    
+    public synchronized boolean collectPackage(String pickupCode) {
+        LockerAssignment assignment = assignmentByCode.get(pickupCode);
+
+        if(assignment == null) {
+            System.out.println("Invalid pickup code");
+            return false;
+        }
+
+        // validate expiration even if the background job has not run.
+        assignment.expireIfDue(timeProvider.get());
+
+        if(assignment.getStatus() == AssignmentStatus.EXPIRED) {
+            System.out.println("Pickup code has expired");
+            return false;
+        }
+
+        if(assignment.getStatus() != AssignmentStatus.ACTIVE) {
+            System.out.println("Pickup code is no longer valid");
+             return false;
+        }
+
+        Locker locker = assignment.getLocker();
+
+        // simulate opening the locker and successful physical removal.
+        System.out.println("Opening locker: " + locker.getLockerId());
+        assignment.markCollected();
+        locker.release();
+
+        System.out.println("Package collected successfully");
+        return true;
+    }
+
+    // Expiration invalidates pickup, but does not free the occupied locker.
+    public synchronized int precessExpiredAssignments() {
+        Instant now = timeProvider.get();
+        int expiredCount = 0;
+
+        for(LockerAssignment assignment : assignmentById.values()) {
+            if(assignment.expireIfDue(now)) {
+                expiredCount++;
+                System.out.println("Assignment expired : " + assignment.getAssignmentId());
+            }
+        }
+
+        return expiredCount;
+    }
+
+    // Assume an authorized delivery agent;
+    public synchronized boolean returnPackage(String assignmentId) {
+        LockerAssignment assignment = assignmentById.get(assignmentId);
+
+        if(assignment == null) {
+            System.out.println("Invalid assignment ID");
+            return false;
+        }
+
+        assignment.expireIfDue(timeProvider.get());
+
+        if(assignment.getStatus() != AssignmentStatus.EXPIRED) {
+            System.out.println("Package is not eligible for return");
+            return false;
+        }
+
+        Locker locker = assignment.getLocker();
+
+        System.out.println("Agent retrieving package from " + locker.getLockerId());
+        assignment.markReturned();
+        locker.release();
+
+        System.out.println("Package retrieved for return");
+        return true;
+    }
 
 }

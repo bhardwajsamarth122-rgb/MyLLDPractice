@@ -26,23 +26,23 @@ public class LockerAssignment {
         this.status = AssignmentStatus.ACTIVE;
     }
 
-    boolean expireIfDue(Instant now) {
-        if(status == AssignmentStatus.ACTIVE &&
+    public boolean expireIfDue(Instant now) {
+        if (status == AssignmentStatus.ACTIVE &&
                 !now.isBefore(expiresAt)) {
             status = AssignmentStatus.EXPIRED;
         }
         return false;
     }
 
-    void markCollected() {
-        if(status != AssignmentStatus.ACTIVE) {
+    public void markCollected() {
+        if (status != AssignmentStatus.ACTIVE) {
             throw new IllegalStateException("Assignment is not active");
         }
         status = AssignmentStatus.COLLECTED;
     }
 
-    void markReturned() {
-        if(status != AssignmentStatus.EXPIRED) {
+    public void markReturned() {
+        if (status != AssignmentStatus.EXPIRED) {
             throw new IllegalStateException("Assignment is not expired");
         }
         status = AssignmentStatus.RETURNED;

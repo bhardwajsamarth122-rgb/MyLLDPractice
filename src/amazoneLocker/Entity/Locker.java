@@ -30,7 +30,7 @@ public class Locker {
         status = LockerStatus.OCCUPIED;
     }
 
-    void release() {
+    public void release() {
         status = LockerStatus.AVAILABLE;
     }
 
