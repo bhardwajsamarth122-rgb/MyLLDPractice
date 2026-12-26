@@ -1,6 +1,7 @@
 package DesignPattern.templateDesignPattern;
 
 import DesignPattern.templateDesignPattern.template.FileOperationTestCase;
+import DesignPattern.templateDesignPattern.template.SortingTest;
 import DesignPattern.templateDesignPattern.template.TestCase;
 
 public class Main {
@@ -8,6 +9,10 @@ public class Main {
 
         TestCase test = new FileOperationTestCase();
 
-        test.run("File Operation Test");
+        // test.run("File Operation Test");
+
+        TestCase test1 = new SortingTest();
+        test1.run("Sorting Test");
+
     }
 }
