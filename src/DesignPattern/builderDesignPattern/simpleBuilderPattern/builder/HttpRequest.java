@@ -1,4 +1,4 @@
-package DesignPattern.builderDesignPattern.simpleBuilderPattern.enums.builder;
+package DesignPattern.builderDesignPattern.simpleBuilderPattern.builder;
 
 import DesignPattern.builderDesignPattern.simpleBuilderPattern.enums.Method;
 

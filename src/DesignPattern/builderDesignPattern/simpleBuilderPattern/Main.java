@@ -1,6 +1,7 @@
-package DesignPattern.builderDesignPattern.simpleBuilderPattern.enums;
+package DesignPattern.builderDesignPattern.simpleBuilderPattern;
 
-import DesignPattern.builderDesignPattern.simpleBuilderPattern.enums.builder.HttpRequest;
+import DesignPattern.builderDesignPattern.simpleBuilderPattern.builder.HttpRequest;
+import DesignPattern.builderDesignPattern.simpleBuilderPattern.enums.Method;
 
 public class Main {
     public static void main(String[] args) {
