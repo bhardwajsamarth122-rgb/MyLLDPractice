@@ -1,6 +1,6 @@
-package DesignPattern.builderDesignPattern.builder;
+package DesignPattern.builderDesignPattern.simpleBuilderPattern.enums.builder;
 
-import DesignPattern.builderDesignPattern.enums.Method;
+import DesignPattern.builderDesignPattern.simpleBuilderPattern.enums.Method;
 
 public class HttpRequest {
     private final String url;
